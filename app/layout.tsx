@@ -14,16 +14,16 @@ export default function Layout({ children }: { children: React.ReactNode }) {
     <html
       suppressHydrationWarning
       lang="en"
+      data-theme="light"
       className={GeistSans.variable + " " + GeistMono.variable}
     >
       <head>
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){
-          var choice;
-          try{ choice=localStorage.getItem("gitling-theme") }catch{}
-          document.documentElement.dataset.theme=choice==="dark"||(choice!=="light"&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light"
-       })()`,
+            __html: `try {
+              if (localStorage.getItem("gitling-theme") === "dark")
+                document.documentElement.dataset.theme = "dark";
+            } catch {}`,
           }}
         />
       </head>

@@ -4,23 +4,15 @@ import { useEffect, useState } from "react";
 export function ThemeSwitch() {
   const [dark, setDark] = useState(false);
   useEffect(() => {
-    const system = window.matchMedia("(prefers-color-scheme: dark)");
-    const sync = () => {
-      let pref;
-      try {
-        pref = localStorage.getItem("gitling-theme");
-      } catch {}
-      const night = pref === "dark" || (pref !== "light" && system.matches);
+    setDark(document.documentElement.dataset.theme === "dark");
+    const sync = (event: StorageEvent) => {
+      if (event.key !== "gitling-theme" && event.key !== null) return;
+      const night = event.newValue === "dark";
       document.documentElement.dataset.theme = night ? "dark" : "light";
       setDark(night);
     };
-    sync();
-    system.addEventListener("change", sync);
     window.addEventListener("storage", sync);
-    return () => {
-      system.removeEventListener("change", sync);
-      window.removeEventListener("storage", sync);
-    };
+    return () => window.removeEventListener("storage", sync);
   }, []);
   function change() {
     const next = dark ? "light" : "dark";
