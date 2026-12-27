@@ -1,0 +1,122 @@
+.scroll-pet {
+  position: fixed;
+  right: clamp(6px, 1.4vw, 24px);
+  z-index: 7;
+  width: clamp(58px, calc(50vw - 554px), 92px);
+  aspect-ratio: 1;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  padding: 0;
+  isolation: isolate;
+  border-radius: 14px;
+  overflow: visible;
+  touch-action: manipulation;
+}
+.scroll-pet[hidden],
+body:has(.menu[aria-expanded="true"]) .scroll-pet {
+  display: none;
+}
+.pet-float {
+  display: block;
+  position: absolute;
+  inset: 0;
+  transform: translateY(var(--lag, 0));
+  transition: transform 0.2s ease-out;
+  filter: drop-shadow(0 3px 3px #1f102533);
+  animation: buddy-appear 0.32s ease-out;
+}
+.pet-grass {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+}
+.pet-sprite {
+  position: absolute;
+  width: calc(85% * var(--buddy-size));
+  left: 50%;
+  bottom: 14%;
+  translate: -47% 0;
+  transform-origin: bottom;
+  transition: width 0.2s;
+}
+.scroll-pet .pet {
+  filter: drop-shadow(1px 0 #fff7df) drop-shadow(-1px 0 #fff7df)
+    drop-shadow(0 -1px #fff7df);
+}
+.scroll-pet[data-walking="true"] .pet-sprite {
+  animation: buddy-step var(--stride) steps(5) infinite;
+}
+.scroll-pet .pet-sprite[data-love="true"] {
+  animation: buddy-love 0.4s ease-out 2;
+}
+.scroll-pet .heart,
+.scroll-pet .nap {
+  position: absolute;
+  left: 60%;
+  bottom: 92%;
+  width: 26%;
+  pointer-events: none;
+}
+.scroll-pet .nap {
+  font: 700 14px var(--font-geist-mono);
+  rotate: 12deg;
+  text-shadow: 0 0 4px var(--paper);
+}
+.scroll-pet .heart {
+  animation: buddy-heart 1.5s both;
+}
+.scroll-pet:hover .pet-float {
+  transform: translateY(-3px);
+}
+@keyframes buddy-step {
+  0%,
+  100% {
+    transform: rotate(-4deg);
+  }
+  50% {
+    transform: translateY(-5px) rotate(4deg);
+  }
+}
+@keyframes buddy-love {
+  50% {
+    transform: translateY(-12px) rotate(6deg);
+  }
+}
+@keyframes buddy-appear {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.75);
+  }
+}
+@keyframes buddy-heart {
+  0% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-24px);
+  }
+}
+@media (max-width: 1000px) {
+  .scroll-pet {
+    width: clamp(44px, calc(6vw - 8px), 52px);
+    right: 3px;
+  }
+}
+@media (max-width: 760px) {
+  .scroll-pet {
+    width: 46px;
+    right: 4px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scroll-pet:hover .pet-float {
+    transform: none;
+  }
+}
